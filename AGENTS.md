@@ -1,6 +1,6 @@
 # UNAMA WebAR — Agent Notes
 
-Static site, no build/test/lint/CI. No `package.json`. Serve the files directly.
+Monorepo: `frontend/` is a static site (no build), `backend/` is Django + DRF, `docker-compose.yml` runs everything (`make up`). Architecture and decisions: `docs/ARQUITETURA.md`. All paths below are relative to `frontend/`.
 
 ## Structure
 

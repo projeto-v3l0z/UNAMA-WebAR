@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.glb binary
+*.mp3 binary
+*.mp4 binary
+*.webm binary
+*.jpg binary
+*.fset binary
+*.fset3 binary
+*.iset binary
+*.mind binary
