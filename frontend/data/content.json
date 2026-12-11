@@ -1,0 +1,41 @@
+[
+  {
+    "target_index": 0,
+    "nft": "assets/marker/pattern-marker",
+    "nome": "Vídeo institucional",
+    "rotulo": "",
+    "imagem": "assets/images/imagem-personagem.jpg",
+    "modelo_3d": null,
+    "escala_3d": 1.0,
+    "rotacao_3d": "0 0 0",
+    "audio": null,
+    "video": "assets/Unama-video.webm",
+    "instagram_url": "https://www.instagram.com/unama/"
+  },
+  {
+    "target_index": 1,
+    "nft": "assets/marker/imagem-personagem",
+    "nome": "Personagem UNAMA",
+    "rotulo": "Conheça a UNAMA",
+    "imagem": "assets/images/imagem-personagem.jpg",
+    "modelo_3d": "assets/models/personagem-unama-compressed.glb",
+    "escala_3d": 170.0,
+    "rotacao_3d": "0 0 90",
+    "audio": "assets/audio/audio-unama.mp4",
+    "video": null,
+    "instagram_url": "https://www.instagram.com/unama/"
+  },
+  {
+    "target_index": 2,
+    "nft": "assets/marker/imagem-audio",
+    "nome": "Sala L 101",
+    "rotulo": "Laboratório L 101",
+    "imagem": "assets/images/imagem-audio.jpg",
+    "modelo_3d": null,
+    "escala_3d": 1.0,
+    "rotacao_3d": "0 0 0",
+    "audio": "assets/audio/audio-laboratorio.mp3",
+    "video": null,
+    "instagram_url": "https://www.instagram.com/unama/"
+  }
+]

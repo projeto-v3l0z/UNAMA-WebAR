@@ -47,6 +47,7 @@ Exemplo de resposta:
 ```json
 {
   "target_index": 1,
+  "nft": "assets/marker/imagem-personagem",
   "nome": "Personagem UNAMA",
   "rotulo": "Conheça a UNAMA",
   "imagem": "https://…/media/imagens/….jpg",
@@ -58,6 +59,8 @@ Exemplo de resposta:
   "instagram_url": "https://www.instagram.com/…"
 }
 ```
+
+Contratos entre as equipes, módulos e dados de exemplo: [CONTRATOS.md](CONTRATOS.md).
 
 ## Regras de código
 
