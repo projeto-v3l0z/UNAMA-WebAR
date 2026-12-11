@@ -8,13 +8,13 @@
   <!-- A-Frame + AR.js -->
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@3.4.5/aframe/build/aframe-ar-nft.js"></script>
-  <!-- animation-mixer para animar o personagem 3D (KAN-3) -->
+  <!-- animation-mixer para animar o personagem 3D -->
   <script src="https://cdn.jsdelivr.net/gh/donmccurdy/aframe-extras@v7.2.0/dist/aframe-extras.min.js"></script>
 
   <style>
     html, body { margin: 0; height: 100%; overflow: hidden; font-family: system-ui, sans-serif; }
 
-    /* Botão fallback caso o navegador bloqueie o áudio automático (KAN-3) */
+    /* Botão fallback caso o navegador bloqueie o áudio automático */
     #audio-fallback {
       display: none;
       position: fixed;
@@ -78,7 +78,7 @@
       z-index: 999;
     }
 
-    /* Rótulo com o nome da sala (KAN-5), exibido ao reconhecer o target de áudio */
+    /* Rótulo com o nome da sala, exibido ao reconhecer o target de áudio */
     #room-label {
       display: none;
       position: fixed;
@@ -100,15 +100,15 @@
 
   <div id="hint">Aponte a câmera para a imagem</div>
 
-  <!-- Nome da sala reconhecida (KAN-5). Visível só com o target de áudio. -->
+  <!-- Nome da sala reconhecida. Visível só com o target de áudio. -->
   <div id="room-label">📍 Laboratório L 101</div>
 
   <button id="audio-fallback" type="button">🔊 Ouvir apresentação</button>
 
-  <!-- Narração da apresentação (KAN-3). Arquivo local em assets/audio/ -->
+  <!-- Narração da apresentação. Arquivo local em assets/audio/ -->
   <audio id="narration" src="../assets/audio/audio-unama.mp4" preload="auto" playsinline></audio>
 
-  <!-- Áudio com o nome da sala (KAN-5). Tocado ao reconhecer o target de áudio. -->
+  <!-- Áudio com o nome da sala. Tocado ao reconhecer o target de áudio. -->
   <audio id="room-audio" src="../assets/audio/audio-laboratorio.mp3" preload="auto" playsinline></audio>
 
   <!-- Player de vídeo local exibido ao reconhecer a imagem -->
@@ -124,7 +124,7 @@
     renderer="logarithmicDepthBuffer: true;"
   >
     <!-- Três alvos NFT: vídeo no pattern-marker, personagem na
-      imagem-personagem e áudio da sala na imagem-audio (KAN-5).
+      imagem-personagem e áudio da sala na imagem-audio.
       Caminhos sem extensão, só o "nome-base" dos .fset/.fset3/.iset. -->
     <a-nft
       type="nft"
@@ -146,7 +146,7 @@
       smoothThreshold="5"
       id="target-character"
     >
-      <!-- Personagem 3D apresentando a UNAMA (KAN-3). Modelo local em
+      <!-- Personagem 3D apresentando a UNAMA. Modelo local em
         ../assets/models/personagem-unama-compressed.glb.
         Escala 170: modelo tem 1,0 de altura e o alvo tem 250 px,
         então o personagem cobre ~68% da altura da imagem. -->
@@ -162,7 +162,7 @@
       </a-entity>
     </a-nft>
 
-    <!-- Alvo 3 (imagem-audio): só o áudio com o nome da sala (KAN-5).
+    <!-- Alvo 3 (imagem-audio): só o áudio com o nome da sala.
       Sem entidade 3D: o feedback visual é o rótulo #room-label. -->
     <a-nft
       type="nft"
@@ -183,7 +183,7 @@
   </a-scene>
 
   <script>
-    // Personagem 3D definitivo da UNAMA (KAN-3), servido localmente.
+    // Personagem 3D definitivo da UNAMA, servido localmente.
     const MODEL_URL = "../assets/models/personagem-unama-compressed.glb";
 
     const targetVideo = document.querySelector('#target-video');
@@ -236,7 +236,7 @@
       }
     }
 
-    // KAN-5: reproduz do zero o áudio com o nome da sala.
+    // reproduz do zero o áudio com o nome da sala.
     function playRoomAudio() {
       roomAudio.currentTime = 0;
       const playPromise = roomAudio.play();
@@ -304,7 +304,7 @@
     targetCharacter.addEventListener('markerFound', () => {
       characterFound = true;
       updateHint();
-      // KAN-3: exibe o personagem 3D e inicia a narração.
+      // exibe o personagem 3D e inicia a narração.
       character.setAttribute('visible', true);
       playNarration();
     });
@@ -313,7 +313,7 @@
       characterFound = false;
       updateHint();
       hideAudioFallback(narration);
-      // KAN-3: esconde o personagem e pausa a narração.
+      // esconde o personagem e pausa a narração.
       character.setAttribute('visible', false);
       narration.pause();
     });
@@ -322,7 +322,7 @@
     targetAudio.addEventListener('markerFound', () => {
       audioFound = true;
       updateHint();
-      // KAN-5: exibe o nome da sala e inicia o áudio do zero.
+      // exibe o nome da sala e inicia o áudio do zero.
       roomLabel.style.display = 'block';
       playRoomAudio();
     });
@@ -331,7 +331,7 @@
       audioFound = false;
       updateHint();
       hideAudioFallback(roomAudio);
-      // KAN-5: esconde o rótulo e interrompe o áudio ao perder o target.
+      // esconde o rótulo e interrompe o áudio ao perder o target.
       roomLabel.style.display = 'none';
       roomAudio.pause();
     });
