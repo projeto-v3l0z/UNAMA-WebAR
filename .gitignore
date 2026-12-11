@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+backend/media/
+backend/staticfiles/
+.ruff_cache/
+node_modules/
