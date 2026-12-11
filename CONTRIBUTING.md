@@ -13,7 +13,7 @@ Curtos, no imperativo, em português. Prefixo opcional: `feat:`, `fix:`, `docs:`
 ## Fluxo de PR
 
 1. Abra o PR cedo, pequeno e com o template preenchido (`Closes #N`).
-2. CI verde: ruff, migrations em dia, testes e `docker compose config`.
+2. CI verde: ruff, migrations em dia, testes do back e do front e `docker compose config`.
 3. Mudou o AR? Teste num celular de verdade e diga qual no PR.
 4. Cada PR é revisado por **alguém de outra equipe**. Revisor: rode a branch, leia o diff, comente o que não entendeu.
 5. Depende de outro PR ou de migration? Escreva em "Depende de". PR empilhado sem aviso volta.
@@ -24,6 +24,7 @@ Curtos, no imperativo, em português. Prefixo opcional: `feat:`, `fix:`, `docs:`
 ```bash
 make lint
 make test
+cd frontend && npm test   # contrato do JSON
 ```
 
 ## Regras

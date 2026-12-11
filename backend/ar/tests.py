@@ -16,6 +16,12 @@ from .models import ARTarget, ConteudoAR
     },
 )
 class ConteudoApiTests(APITestCase):
+    # Contrato com o front (docs/CONTRATOS.md). Mudou aqui? Mude o front, o JSON e o doc juntos.
+    CONTRATO = {
+        "target_index", "nft", "nome", "rotulo", "imagem", "modelo_3d",
+        "escala_3d", "rotacao_3d", "audio", "video", "instagram_url",
+    }  # fmt: skip
+
     def setUp(self):
         self.alvo = ARTarget.objects.create(
             nome="Fachada", target_index=2, imagem=ContentFile(b"x", name="f.jpg")
@@ -36,6 +42,7 @@ class ConteudoApiTests(APITestCase):
         self.assertIsNone(resp.data["video"])
         self.assertIsNone(resp.data["modelo_3d"])
         self.assertEqual(resp.data["target_index"], 2)
+        self.assertEqual(set(resp.data), self.CONTRATO)
 
     def test_target_inexistente_ou_inativo_retorna_404(self):
         self.assertEqual(self.client.get("/api/v1/ar/conteudos/target/9/").status_code, 404)
