@@ -16,6 +16,7 @@ def public_url(request, field):
 
 class ConteudoSerializer(serializers.ModelSerializer):
     target_index = serializers.IntegerField(source="target.target_index", read_only=True)
+    nft = serializers.CharField(source="target.descritores_nft", read_only=True)
     imagem = serializers.SerializerMethodField()
     modelo_3d = serializers.SerializerMethodField()
     audio = serializers.SerializerMethodField()
@@ -25,6 +26,7 @@ class ConteudoSerializer(serializers.ModelSerializer):
         model = ConteudoAR
         fields = [
             "target_index",
+            "nft",
             "nome",
             "rotulo",
             "imagem",
