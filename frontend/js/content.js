@@ -1,9 +1,9 @@
-const URL_API ="/api/v1/ar/conteudos";
-const URL_FALLBACK = new URL ("../data/content.json")
+const URL_API = "/api/v1/ar/conteudos/";
+const URL_FALLBACK = new URL("../data/content.json", import.meta.url).href;
 const TIMEOUT_MS = 3000;
 const REGEX_ROTACAO = /^-?\d+(\.\d+)? -?\d+(\.\d+)? -?\d+(\.\d+)?$/;
 
-const textoOuNulo =(valor) => valor === null || typeof valor === "string";
+const textoOuNulo = (valor) => valor === null || typeof valor === "string";
 
 function urlSegura(valor) {
   if (valor === "") return true;
@@ -50,3 +50,36 @@ function filtrarConteudos(lista) {
     return false;
   });
 }
+ 
+// Busca um JSON com limite de tempo (aborta a requisição se demorar demais)
+async function buscarJson(url, timeoutMs) {
+  const controlador = new AbortController();
+  const temporizador = setTimeout(() => controlador.abort(), timeoutMs);
+
+  try {
+    const resposta = await fetch(url, { signal: controlador.signal });
+    if (!resposta.ok) {
+      throw new Error(`HTTP ${resposta.status} ao acessar ${url}`);
+    }
+    return await resposta.json();
+  } finally {
+    clearTimeout(temporizador);
+  }
+}
+
+// Carrega os conteúdos da API; se falhar ou passar de 3s, usa o data/content.json local
+export async function carregarConteudos({
+  urlApi = URL_API,
+  urlFallback = URL_FALLBACK,
+  timeoutMs = TIMEOUT_MS,
+} = {}) {
+  try {
+    const dadosApi = await buscarJson(urlApi, timeoutMs);
+    return filtrarConteudos(dadosApi);
+  } catch (erro) {
+    console.warn("[content] Falha na API, usando fallback local:", erro.message);
+    const dadosFallback = await buscarJson(urlFallback, timeoutMs);
+    return filtrarConteudos(dadosFallback);
+  }
+}
+
