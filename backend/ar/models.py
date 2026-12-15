@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils import timezone
 
 
 class ARTarget(models.Model):
@@ -47,3 +48,25 @@ class ConteudoAR(models.Model):
 
     def __str__(self):
         return self.nome
+
+
+class Evento(models.Model):
+    """Uso do site AR, para estatística. Cada linha é um aviso que o front mandou."""
+
+    class Tipo(models.TextChoices):
+        RECONHECIDO = "reconhecido", "Reconhecido"
+        PERDIDO = "perdido", "Perdido"
+        VIDEO_INICIADO = "video_iniciado", "Vídeo iniciado"
+        AUDIO_INICIADO = "audio_iniciado", "Áudio iniciado"
+        INSTAGRAM_CLICADO = "instagram_clicado", "Instagram clicado"
+
+    target = models.ForeignKey(ARTarget, on_delete=models.CASCADE, related_name="eventos")
+    tipo = models.CharField(max_length=20, choices=Tipo.choices)
+    criado_em = models.DateTimeField(default=timezone.now, editable=False, db_index=True)
+
+    class Meta:
+        ordering = ["-criado_em"]
+
+    def __str__(self):
+        momento = timezone.localtime(self.criado_em)
+        return f"{self.target.target_index} · {self.tipo} · {momento:%d/%m/%Y %H:%M}"
