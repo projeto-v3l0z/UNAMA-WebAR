@@ -1,4 +1,4 @@
-.PHONY: up down logs migrate makemigrations superuser seed test lint format
+.PHONY: up down logs migrate makemigrations superuser editor seed test lint format
 
 .env:
 	cp .env.example .env
@@ -22,6 +22,9 @@ makemigrations:
 
 superuser:
 	docker compose exec backend python manage.py createsuperuser
+
+editor:
+	docker compose exec backend python manage.py criar_editor
 
 # Carrega os 3 alvos que já existem no site (vídeo, personagem 3D, áudio da sala).
 seed:
