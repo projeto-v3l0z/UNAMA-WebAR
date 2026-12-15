@@ -1,7 +1,7 @@
 from django.conf import settings
 from rest_framework import serializers
 
-from .models import ConteudoAR
+from .models import ARTarget, ConteudoAR, Evento
 
 
 def public_url(request, field):
@@ -49,3 +49,18 @@ class ConteudoSerializer(serializers.ModelSerializer):
 
     def get_video(self, obj):
         return public_url(self.context["request"], obj.video)
+
+
+class EventoSerializer(serializers.ModelSerializer):
+    """Corpo do POST de eventos. O alvo vem pelo `target_index`; alvo inativo é inexistente."""
+
+    target_index = serializers.SlugRelatedField(
+        source="target",
+        slug_field="target_index",
+        queryset=ARTarget.objects.filter(ativo=True),
+        error_messages={"does_not_exist": "Alvo inexistente."},
+    )
+
+    class Meta:
+        model = Evento
+        fields = ["target_index", "tipo"]
