@@ -12,7 +12,7 @@ import {
 } from "../js/ui.js";
 
 test("linkValido aceita apenas URL https válida", () => {
-  assert.equal(linkValido("https://www.instagram.com/unama/"), true);
+  assert.equal(linkValido("https://www.instagram.com/computacaounamabelem/"), true);
   assert.equal(linkValido("https://example.com"), true);
 
   assert.equal(linkValido("http://example.com"), false);
