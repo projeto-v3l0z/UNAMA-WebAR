@@ -107,7 +107,7 @@ export function classeDoEstado(estado) {
 }
 
 function garantirCss() {
-  const hrefEsperado = new URL("../css/ar-ui.css", import.meta.url).href;
+  const hrefEsperado = new URL("../css/ar.css", import.meta.url).href;
   const links = document.querySelectorAll('link[rel="stylesheet"]');
   for (const link of links) {
     if (link.href === hrefEsperado) return;
