@@ -1,4 +1,4 @@
-﻿// Lógica pura da UI da experiência AR (sem acesso a DOM).
+// Lógica pura da UI da experiência AR (sem acesso a DOM).
 
 const TEXTOS_ESTADO = {
   procurando: "Procurando imagem…",
