@@ -2,10 +2,12 @@
 import test from "node:test";
 
 import {
+  classeDoEstado,
   estadoInicial,
   iniciarUI,
   linkValido,
   proximoEstado,
+  textoDoEstado,
   textoRotulo,
 } from "../js/ui.js";
 
@@ -114,7 +116,20 @@ test("estadoInicial retorna um estado novo a cada chamada", () => {
   assert.notEqual(a, b);
 });
 
-test("iniciarUI existe como esqueleto (etapa 2)", () => {
+test("iniciarUI é exportada como função", () => {
   assert.equal(typeof iniciarUI, "function");
-  assert.equal(iniciarUI(), undefined);
+});
+
+test("textoDoEstado retorna o texto fixo de cada estado", () => {
+  assert.equal(textoDoEstado("procurando"), "Procurando imagem…");
+  assert.equal(textoDoEstado("encontrado"), "Imagem encontrada");
+  assert.equal(textoDoEstado("perdido"), "Imagem perdida, aponte de novo");
+  assert.equal(textoDoEstado("desconhecido"), "Procurando imagem…");
+});
+
+test("classeDoEstado retorna a classe CSS de cada estado", () => {
+  assert.equal(classeDoEstado("procurando"), "ar-ui--procurando");
+  assert.equal(classeDoEstado("encontrado"), "ar-ui--encontrado");
+  assert.equal(classeDoEstado("perdido"), "ar-ui--perdido");
+  assert.equal(classeDoEstado("desconhecido"), "ar-ui--procurando");
 });
