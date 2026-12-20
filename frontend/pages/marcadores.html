@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Imprima em A4 as imagens que a câmera da UNAMA WebAR reconhece.">
+    <meta name="theme-color" content="#073d36">
+    <title>Imagens para imprimir | UNAMA WebAR</title>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/marcadores.css">
+    <script type="module" src="../js/marcadores.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="../index.html" aria-label="UNAMA WebAR - Página inicial"><span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 42 42"><path d="M8 8.5v14.3C8 30 13.8 36 21 36s13-6 13-13.2V8.5h-7.2v14.1c0 3.4-2.6 6.3-5.8 6.3s-5.8-2.9-5.8-6.3V8.5H8Z"/><path d="M18 8.5h6v13.8a3 3 0 0 1-6 0V8.5Z" class="brand__mark-detail"/></svg></span><span class="brand__name">UNAMA <strong>WebAR</strong></span></a>
+    </header>
+
+    <main class="markers">
+        <div class="markers__intro">
+            <div>
+                <h1>Imagens para imprimir</h1>
+                <p>São as imagens que a câmera reconhece. Imprima, deixe em um lugar bem iluminado e aponte o celular com a <a href="page_AR.html">experiência AR</a> aberta.</p>
+                <p class="markers__status" id="estado" role="status">Carregando as imagens…</p>
+                <noscript><p>Ative o JavaScript do navegador para ver as imagens.</p></noscript>
+            </div>
+            <button class="button markers__print" id="imprimir" type="button" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3.5h10V8M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v6.5H7z"/></svg>
+                Imprimir
+            </button>
+        </div>
+        <!-- As folhas são criadas por js/marcadores.js a partir de data/content.json. -->
+        <ul class="markers__list" id="galeria"></ul>
+    </main>
+
+    <footer class="site-footer">
+        <a class="brand brand--footer" href="../index.html" aria-label="UNAMA WebAR - Página inicial"><span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 42 42"><path d="M8 8.5v14.3C8 30 13.8 36 21 36s13-6 13-13.2V8.5h-7.2v14.1c0 3.4-2.6 6.3-5.8 6.3s-5.8-2.9-5.8-6.3V8.5H8Z"/><path d="M18 8.5h6v13.8a3 3 0 0 1-6 0V8.5Z" class="brand__mark-detail"/></svg></span><span class="brand__name">UNAMA <strong>WebAR</strong></span></a>
+        <p>Experiência acadêmica, tecnologia e inovação.</p>
+    </footer>
+</body>
+</html>
