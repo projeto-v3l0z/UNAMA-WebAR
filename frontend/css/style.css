@@ -12,6 +12,14 @@
     --border: #dce9e5;
 }
 
+/* Manrope (variável, 400 a 800, caracteres latinos) servida pelo próprio site. Licença em assets/fonts/OFL.txt. */
+@font-face {
+    font-family: "Manrope";
+    src: url("../assets/fonts/manrope-latin.woff2") format("woff2");
+    font-weight: 400 800;
+    font-display: swap;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
