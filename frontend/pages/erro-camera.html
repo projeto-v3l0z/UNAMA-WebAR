@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#073d36">
+    <title>Ajuda com a câmera | UNAMA WebAR</title>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/erro-camera.css">
+    <script type="module" src="../js/erro-camera.js"></script>
+</head>
+<body class="camera">
+    <header class="site-header">
+        <a class="brand" href="../index.html" aria-label="UNAMA WebAR — Página inicial">
+            <img src="../assets/favicon.svg" width="42" height="42" alt="">
+            <span class="brand__name">UNAMA <strong>WebAR</strong></span>
+        </a>
+    </header>
+    <main>
+        <div class="camera-art" aria-hidden="true">
+            <svg viewBox="0 0 320 152" fill="none">
+                <g stroke="#b8eadd" opacity=".3">
+                    <ellipse cx="160" cy="76" rx="142" ry="45" transform="rotate(-14 160 76)"/>
+                    <circle cx="160" cy="76" r="70" stroke-dasharray="3 6"/>
+                </g>
+                <path fill="#c5df47" d="M69 24q1 11 12 12-11 1-12 12-1-11-12-12 11-1 12-12M256 99q1 9 10 10-9 1-10 10-1-9-10-10 9-1 10-10"/>
+                <circle cx="272" cy="31" r="4" fill="#c5df47"/>
+                <circle cx="52" cy="122" r="3" fill="#b8eadd"/>
+                <g transform="rotate(-8 160 76)">
+                    <rect x="122" y="45" width="16" height="10" rx="3" fill="#c5df47"/>
+                    <path d="M118 52h21l6-10q2-4 7-4h19q5 0 7 4l6 10h18q12 0 12 12v40q0 12-12 12h-84q-12 0-12-12V64q0-12 12-12" fill="#18a887"/>
+                    <rect x="106" y="52" width="108" height="58" rx="12" fill="#dff7ef"/>
+                    <path d="M106 71h108v25H106z" fill="#88d6bd"/>
+                    <circle cx="160" cy="81" r="31" fill="#073d36" stroke="#fff" stroke-width="4"/>
+                    <circle cx="160" cy="81" r="19" stroke="#18a887" stroke-width="5"/>
+                    <circle cx="154" cy="74" r="6" fill="#fff"/>
+                    <circle cx="199" cy="63" r="4" fill="#087f69"/>
+                </g>
+            </svg>
+        </div>
+        <div class="camera-body">
+            <div id="mensagem">
+                <h1>Precisa de ajuda com a câmera?</h1>
+                <p>Não foi possível identificar o que aconteceu. Confira a permissão da câmera neste site e tente de novo. Se o problema continuar, procure a equipe da UNAMA.</p>
+            </div>
+            <nav aria-label="Opções da experiência">
+                <a class="button button--primary" href="page_AR.html">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>
+                    Tentar de novo
+                </a>
+                <a class="camera-home" href="../index.html">Voltar à página inicial</a>
+            </nav>
+        </div>
+    </main>
+
+    <template data-motivo="permissao-negada">
+        <h1>Acesso à câmera bloqueado</h1>
+        <p>Para reconhecer a imagem, o WebAR precisa da sua permissão. Se abriu o link dentro de um aplicativo, abra-o no navegador do celular.</p>
+        <details>
+            <summary>iPhone · Safari</summary>
+            <ol>
+                <li>No Safari, abra o Menu da Página e toque em Mais.</li>
+                <li>Em Ajustes do Site, selecione Câmera e escolha Permitir.</li>
+                <li>Se o bloqueio continuar, confira Ajustes → Apps → Safari → Câmera. Escolha Perguntar e autorize este site ao tentar de novo.</li>
+            </ol>
+        </details>
+        <details>
+            <summary>Android · Chrome</summary>
+            <ol>
+                <li>No Chrome, abra o menu ⋮ e toque em Configurações → Configurações do site → Câmera.</li>
+                <li>Se este site estiver bloqueado, selecione-o e permita o acesso à câmera.</li>
+                <li>Confira também a permissão do Chrome em Configurações do Android → Apps → Chrome → Permissões → Câmera.</li>
+            </ol>
+        </details>
+    </template>
+    <template data-motivo="sem-https">
+        <h1>Use uma conexão segura</h1>
+        <p>Abra o endereço oficial da UNAMA com HTTPS. Em uma rede de testes, peça o link seguro à equipe técnica. Se houver um alerta de certificado, pare e peça ajuda à equipe responsável.</p>
+        <details>
+            <summary>iPhone · Safari</summary>
+            <ol>
+                <li>Saia do navegador interno do aplicativo e abra o link oficial no Safari.</li>
+                <li>Toque na barra de endereço e confira se o endereço começa com <strong>https://</strong> antes de iniciar a experiência.</li>
+            </ol>
+        </details>
+        <details>
+            <summary>Android · Chrome</summary>
+            <ol>
+                <li>Abra o link oficial diretamente no Chrome, fora do aplicativo de mensagens.</li>
+                <li>Toque no ícone à esquerda do endereço e confira se a conexão é segura.</li>
+            </ol>
+        </details>
+    </template>
+    <template data-motivo="sem-camera">
+        <h1>Câmera indisponível</h1>
+        <p>Não conseguimos usar a câmera deste dispositivo.</p>
+        <ol>
+            <li>Confira se existe uma câmera conectada e se ela funciona no aplicativo de câmera.</li>
+            <li>Feche esse aplicativo e outros que possam estar usando a câmera, como chamadas de vídeo. Tente de novo.</li>
+        </ol>
+    </template>
+    <template data-motivo="sem-suporte">
+        <h1>Navegador incompatível</h1>
+        <p>Esta página não consegue acessar a câmera no navegador atual.</p>
+        <ol>
+            <li>Abra o link no Safari do iPhone ou no Chrome do Android, fora de outros aplicativos.</li>
+            <li>Atualize o navegador ou o sistema do celular e abra o link novamente.</li>
+        </ol>
+    </template>
+    <template data-motivo="erro">
+        <h1>Não foi possível abrir a câmera</h1>
+        <p>Ocorreu uma falha inesperada ao iniciar a captura.</p>
+        <ol>
+            <li>Feche outras abas da experiência e tente de novo.</li>
+            <li>Se a falha persistir, informe à equipe da UNAMA qual aparelho e navegador você usou.</li>
+        </ol>
+    </template>
+    <template data-motivo="ok">
+        <h1>Câmera disponível</h1>
+        <p>A verificação foi concluída com sucesso. Selecione “Tentar de novo” para voltar à experiência e aponte a câmera para uma imagem oficial da UNAMA.</p>
+    </template>
+</body>
+</html>
