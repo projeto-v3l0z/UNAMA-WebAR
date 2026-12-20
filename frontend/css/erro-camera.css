@@ -1,0 +1,115 @@
+.camera {
+    min-width: 0;
+    padding: 0 16px 32px;
+    overflow-wrap: anywhere;
+    background: linear-gradient(var(--mint), var(--surface) 460px);
+    min-height: 100vh;
+}
+
+.camera .site-header {
+    width: 100%;
+    justify-content: center;
+}
+
+.camera .brand { min-height: 44px; }
+.camera .brand__name strong { color: #066b59; }
+
+.camera main {
+    max-width: 540px;
+    margin: 12px auto 0;
+    border-radius: 28px;
+    background: var(--white);
+    box-shadow: 0 16px 52px rgba(4, 47, 42, .1);
+}
+
+.camera-art {
+    border-radius: 28px 28px 0 0;
+    background:
+        linear-gradient(#ffffff09 1px, transparent 1px) center / 36px 36px,
+        linear-gradient(90deg, #ffffff09 1px, transparent 1px) center / 36px 36px,
+        linear-gradient(117deg, var(--green-950), #086f5a);
+}
+
+.camera-art svg {
+    width: min(90%, 340px);
+    margin: auto;
+}
+
+.camera-body {
+    padding: clamp(22px, 5vw, 40px);
+    line-height: 1.55;
+    color: var(--green-900);
+}
+
+.camera h1 {
+    margin: 0;
+    font-size: clamp(1.55rem, 5vw, 2rem);
+    line-height: 1.15;
+    letter-spacing: -.035em;
+    text-align: center;
+    text-wrap: balance;
+}
+
+.camera p {
+    margin: 14px 0 22px;
+    text-align: center;
+    color: #405c56;
+}
+
+.camera details {
+    border: 1px solid #678e84;
+    border-radius: 14px;
+}
+
+.camera details + details { margin-top: 10px; }
+.camera details[open], .camera details:hover { background: var(--surface); }
+
+.camera summary {
+    padding: 14px 16px;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 14px;
+}
+
+.camera summary::marker, .camera li::marker { color: var(--green-700); }
+.camera ol { padding-left: 1.5em; margin: 0; }
+.camera details ol { margin: 0 16px 18px; }
+.camera li + li { margin-top: 10px; }
+
+.camera nav {
+    display: grid;
+    gap: 8px;
+    margin-top: 24px;
+}
+
+.camera .button { gap: 8px; padding: 10px; }
+.camera .button svg { flex-shrink: 0; }
+
+.camera-home {
+    display: grid;
+    place-items: center;
+    min-height: 46px;
+    color: var(--green-900);
+    font-weight: 700;
+    text-underline-offset: 4px;
+    text-align: center;
+}
+
+.camera-home:hover { color: var(--green-700); }
+
+.camera :is(a, summary):focus-visible {
+    outline: 3px solid var(--green-950);
+    outline-offset: 3px;
+}
+
+@media (max-width: 540px) {
+    .camera { padding: 0 12px 20px; }
+    .camera main { margin-top: 0; }
+    .camera-art svg { width: min(78%, 250px); }
+    .camera-body { padding: 22px 18px 12px; }
+    .camera nav { margin-top: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .camera .button:hover { transform: none; }
+}
