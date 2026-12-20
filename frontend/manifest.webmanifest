@@ -1,0 +1,17 @@
+{
+  "name": "UNAMA WebAR",
+  "short_name": "UNAMA WebAR",
+  "description": "Aponte a câmera para uma imagem da UNAMA e veja conteúdo em realidade aumentada.",
+  "lang": "pt-BR",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8fbfa",
+  "theme_color": "#073d36",
+  "icons": [
+    { "src": "assets/icons/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icons/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icons/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
