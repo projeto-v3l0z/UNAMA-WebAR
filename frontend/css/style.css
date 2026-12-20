@@ -12,6 +12,14 @@
     --border: #dce9e5;
 }
 
+/* Manrope (variável, 400 a 800, caracteres latinos) servida pelo próprio site. Licença em assets/fonts/OFL.txt. */
+@font-face {
+    font-family: "Manrope";
+    src: url("../assets/fonts/manrope-latin.woff2") format("woff2");
+    font-weight: 400 800;
+    font-display: swap;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
@@ -253,6 +261,7 @@ svg { display: block; }
 .section-kicker { color: var(--green-700); font-size: .74rem; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
 .section-heading h2, .cta-banner h2 { margin: 12px 0 0; color: var(--green-950); font-size: clamp(2rem, 4vw, 3rem); line-height: 1.12; letter-spacing: -.045em; }
 .section-heading p { margin: 17px 0 0; color: var(--muted); font-size: .98rem; line-height: 1.7; }
+.section-heading p a { color: var(--green-700); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .steps { margin: 58px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; list-style: none; }
 .step {
     min-height: 290px;
