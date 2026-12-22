@@ -10,7 +10,7 @@
     "rotacao_3d": "0 0 0",
     "audio": null,
     "video": "assets/Unama-video.webm",
-    "instagram_url": "https://www.instagram.com/unama/"
+    "instagram_url": "https://www.instagram.com/computacaounamabelem/"
   },
   {
     "target_index": 1,
@@ -23,7 +23,7 @@
     "rotacao_3d": "0 0 90",
     "audio": "assets/audio/audio-unama.mp4",
     "video": null,
-    "instagram_url": "https://www.instagram.com/unama/"
+    "instagram_url": "https://www.instagram.com/computacaounamabelem/"
   },
   {
     "target_index": 2,
@@ -36,6 +36,6 @@
     "rotacao_3d": "0 0 0",
     "audio": "assets/audio/audio-laboratorio.mp3",
     "video": null,
-    "instagram_url": "https://www.instagram.com/unama/"
+    "instagram_url": "https://www.instagram.com/computacaounamabelem/"
   }
 ]
