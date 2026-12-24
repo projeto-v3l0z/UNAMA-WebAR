@@ -1,4 +1,5 @@
 from django.contrib import admin
+from django.forms.widgets import Script
 
 from .models import ARTarget, ConteudoAR
 
@@ -6,6 +7,9 @@ from .models import ARTarget, ConteudoAR
 class ConteudoInline(admin.StackedInline):
     model = ConteudoAR
     extra = 0
+
+    class Media:
+        js = (Script("/js/calibrar.js", type="module"),)
 
 
 @admin.register(ARTarget)
